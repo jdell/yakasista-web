@@ -21,8 +21,8 @@ const PRODUCTS = [
     dot: "bg-rose",
     line: "Minutes, minus the evenings.",
     body: "Clerkly records parish and town council meetings and drafts minutes in statutory form, ready for the clerk to check and approve.",
-    href: "https://clerkly.app",
-    linkLabel: "clerkly.app",
+    href: null,
+    linkLabel: "Coming soon",
   },
 ];
 
@@ -66,9 +66,16 @@ export default function Home() {
               </p>
               <h2 className="mt-5 font-serif text-[clamp(34px,4vw,48px)] leading-[1.08] tracking-tight">{p.line}</h2>
               <p className="mt-5 flex-1 leading-relaxed text-sage">{p.body}</p>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" className={`mt-8 font-medium hover:underline ${p.tone}`}>
-                {p.linkLabel} →
-              </a>
+              {p.href ? (
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className={`mt-8 font-medium hover:underline ${p.tone}`}>
+                  {p.linkLabel} →
+                </a>
+              ) : (
+                <span className="mt-8 inline-flex items-center gap-1.5 font-medium text-sage/60">
+                  <span className={`size-2 rounded-full ${p.dot}`} aria-hidden />
+                  {p.linkLabel}
+                </span>
+              )}
             </article>
           ))}
         </div>
